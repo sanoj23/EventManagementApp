@@ -1,0 +1,36 @@
+@model EventManagementApp.Models.Event
+
+<h2>Edit Event</h2>
+
+<form asp-action="Edit" method="post">
+    
+    <input type="hidden" asp-for="Id" />
+
+    <input asp-for="Title" />
+    <span asp-validation-for="Title" style="color:red"></span>
+    <br />
+
+    <input asp-for="Description" />
+    <span asp-validation-for="Description" style="color:red"></span>
+    <br />
+
+    <input asp-for="Date" type="date" />
+    <span asp-validation-for="Date" style="color:red"></span>
+    <br />
+
+    <input asp-for="Time" type="time" />
+    <span asp-validation-for="Time" style="color:red"></span>
+    <br />
+
+    <input asp-for="Location" />
+    <span asp-validation-for="Location" style="color:red"></span>
+    <br />
+
+    <button type="submit">Save</button>
+</form>
+
+<a href="/Events">Back</a>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

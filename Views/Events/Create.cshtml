@@ -1,0 +1,45 @@
+@model EventManagementApp.Models.Event
+
+<h2>Create Event</h2>
+
+<form asp-action="Create" method="post">
+
+    @Html.AntiForgeryToken()
+
+    
+    <div asp-validation-summary="All" class="text-danger"></div>
+
+    
+    <input asp-for="Title" class="form-control" placeholder="Title" />
+    
+    <span asp-validation-for="Title" class="text-danger"></span>
+    <br />
+
+    
+    <input asp-for="Description" class="form-control" placeholder="Description" />
+    <span asp-validation-for="Description" class="text-danger"></span>
+    <br />
+
+ 
+    <input asp-for="Date" type="date" class="form-control" />
+    <span asp-validation-for="Date" class="text-danger"></span>
+    <br />
+
+   
+    <input asp-for="Time" type="time" class="form-control" />
+    <span asp-validation-for="Time" class="text-danger"></span>
+    <br />
+
+  
+    <input asp-for="Location" class="form-control" placeholder="Location" />
+    <span asp-validation-for="Location" class="text-danger"></span>
+    <br />
+
+    <button type="submit">Create</button>
+</form>
+
+<a href="/Events">Back</a>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

@@ -1,0 +1,14 @@
+@model EventManagementApp.Models.Event
+
+<h2>Delete Event</h2>
+
+<p>Are you sure?</p>
+
+<p>@Model.Title</p>
+
+<form asp-action="Delete">
+    <input type="hidden" asp-for="Id" />
+    <button type="submit">Delete</button>
+</form>
+
+<a href="/Events">Cancel</a>

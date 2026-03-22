@@ -1,0 +1,31 @@
+@model IEnumerable<EventManagementApp.Models.Event>
+
+<h2>Event List</h2>
+
+<a href="/Events/Create">Add New Event</a>
+
+<table border="1">
+    <tr>
+        <th>Title</th>
+        <th>Description</th>
+        <th>Date</th>
+        <th>Time</th>
+        <th>Location</th>
+        <th>Actions</th>
+    </tr>
+
+@foreach (var item in Model)
+{
+    <tr>
+        <td>@item.Title</td>
+        <td>@item.Description</td>
+        <td>@item.Date.ToShortDateString()</td>
+        <td>@item.Time</td>
+        <td>@item.Location</td>
+        <td>
+            <a href="/Events/Edit/@item.Id">Edit</a> |
+            <a href="/Events/Delete/@item.Id">Delete</a>
+        </td>
+    </tr>
+}
+</table>
